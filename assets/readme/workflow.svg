@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="340" viewBox="0 0 1200 340"
+     role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">How gen-ue-python-reqs resolves a requirement</title>
+  <desc id="wf-desc">Pipeline diagram: parse requirements.txt, resolve the version, fetch SHA-256 digests from PyPI, then emit a pinned and hashed requirement line, optionally written straight into a .uplugin file.</desc>
+
+  <rect width="1200" height="340" rx="24" fill="#0A0E14"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="23.5" fill="none" stroke="#1b2129" stroke-width="1.5"/>
+
+  <text x="56" y="50" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="18" letter-spacing="2" fill="#6E7686">HOW IT WORKS</text>
+
+  <!-- Step cards -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+
+    <!-- Card 1: Parse -->
+    <g>
+      <rect x="56" y="86" width="251" height="172" rx="14" fill="#11151c" stroke="#232a35"/>
+      <text x="287" y="136" text-anchor="end" font-size="44" fill="#2A3240">01</text>
+      <text x="76" y="142" font-size="22" font-weight="700" fill="#EDEFF2">Parse</text>
+      <text x="76" y="168" font-size="18" fill="#9AA2AF">Normalize names,</text>
+      <text x="76" y="190" font-size="18" fill="#9AA2AF">strip specifiers</text>
+      <line x1="76" y1="208" x2="287" y2="208" stroke="#1e242d"/>
+      <rect x="76" y="222" width="211" height="28" rx="8" fill="#0F131A" stroke="#232a35"/>
+      <text x="88" y="241" font-size="16" fill="#C7CDD6">numpy &gt;=1.0</text>
+    </g>
+
+    <!-- Arrow 1→2 -->
+    <g stroke="#3A4353" stroke-width="2" fill="none">
+      <line x1="309" y1="172" x2="333" y2="172"/>
+      <path d="M 325 164 L 335 172 L 325 180"/>
+    </g>
+
+    <!-- Card 2: Resolve -->
+    <g>
+      <rect x="335" y="86" width="251" height="172" rx="14" fill="#11151c" stroke="#232a35"/>
+      <text x="566" y="136" text-anchor="end" font-size="44" fill="#2A3240">02</text>
+      <text x="355" y="142" font-size="22" font-weight="700" fill="#EDEFF2">Resolve</text>
+      <text x="355" y="168" font-size="18" fill="#9AA2AF">== pins verbatim;</text>
+      <text x="355" y="190" font-size="18" fill="#9AA2AF">or latest stable</text>
+      <line x1="355" y1="208" x2="566" y2="208" stroke="#1e242d"/>
+      <rect x="355" y="222" width="211" height="28" rx="8" fill="#0F131A" stroke="#232a35"/>
+      <text x="367" y="241" font-size="16" fill="#4C8DFF">&#8594; resolves to 1.26.4</text>
+    </g>
+
+    <!-- Arrow 2→3 -->
+    <g stroke="#3A4353" stroke-width="2" fill="none">
+      <line x1="588" y1="172" x2="612" y2="172"/>
+      <path d="M 604 164 L 614 172 L 604 180"/>
+    </g>
+
+    <!-- Card 3: Fetch hashes -->
+    <g>
+      <rect x="614" y="86" width="251" height="172" rx="14" fill="#11151c" stroke="#232a35"/>
+      <text x="845" y="136" text-anchor="end" font-size="44" fill="#2A3240">03</text>
+      <text x="634" y="142" font-size="22" font-weight="700" fill="#EDEFF2">Fetch hashes</text>
+      <text x="634" y="168" font-size="18" fill="#9AA2AF">pypi.org JSON API</text>
+      <text x="634" y="190" font-size="18" fill="#9AA2AF">&#8594; release digests</text>
+      <line x1="634" y1="208" x2="845" y2="208" stroke="#1e242d"/>
+      <rect x="634" y="222" width="211" height="28" rx="8" fill="#0F131A" stroke="#232a35"/>
+      <text x="646" y="241" font-size="16" fill="#4C8DFF">&#8594; sha256 digests</text>
+    </g>
+
+    <!-- Arrow 3→4 -->
+    <g stroke="#3A4353" stroke-width="2" fill="none">
+      <line x1="867" y1="172" x2="891" y2="172"/>
+      <path d="M 883 164 L 893 172 L 883 180"/>
+    </g>
+
+    <!-- Card 4: Pin + hash -->
+    <g>
+      <rect x="893" y="86" width="251" height="172" rx="14" fill="#11151c" stroke="#3a5ba0"/>
+      <text x="1124" y="136" text-anchor="end" font-size="44" fill="#2A3240">04</text>
+      <text x="913" y="142" font-size="22" font-weight="700" fill="#EDEFF2">Pin + hash</text>
+      <text x="913" y="168" font-size="18" fill="#9AA2AF">pkg==version +</text>
+      <text x="913" y="190" font-size="18" fill="#9AA2AF">--hash=sha256:&#8230;</text>
+      <line x1="913" y1="208" x2="1124" y2="208" stroke="#1e242d"/>
+      <rect x="913" y="222" width="211" height="28" rx="8" fill="rgba(52,211,153,0.10)" stroke="#245c46"/>
+      <text x="925" y="241" font-size="16" fill="#34D399">&#8594; ==1.26.4 --hash=&#8230;</text>
+    </g>
+
+    <!-- Branch down to optional update -->
+    <g stroke="#3A4353" stroke-width="2" fill="none">
+      <line x1="1018" y1="258" x2="1018" y2="274"/>
+      <path d="M 1010 266 L 1018 276 L 1026 266"/>
+    </g>
+
+    <!-- Optional: write into .uplugin -->
+    <rect x="56" y="280" width="1088" height="46" rx="12" fill="#0F131A" stroke="#2A3240" stroke-dasharray="4 4"/>
+    <text x="80" y="309" font-size="16">
+      <tspan fill="#EDEFF2">--update plugin.uplugin</tspan><tspan fill="#6E7686"> &#8594; writes the block straight into PythonRequirements</tspan>
+    </text>
+    <rect x="1004" y="289" width="120" height="28" rx="14" fill="rgba(76,141,255,0.12)" stroke="#3a5ba0"/>
+    <text x="1064" y="308" text-anchor="middle" font-size="13" letter-spacing="1" fill="#4C8DFF">OPTIONAL</text>
+  </g>
+</svg>
